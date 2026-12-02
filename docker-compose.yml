@@ -1,13 +1,13 @@
 services:
   postgres:
-    image: pgvector/pgvector:pg18
+    image: pgvector/pgvector:0.8.7-pg19
     container_name: pgvector-faq
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: postgres
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql
 
@@ -33,7 +33,7 @@ services:
       - backend
 
   pgweb:
-    image: sosedoff/pgweb
+    image: sosedoff/pgweb:0.17.0
     restart: unless-stopped
     ports:
       - 8081:8081

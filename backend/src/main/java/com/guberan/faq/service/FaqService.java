@@ -70,7 +70,7 @@ public class FaqService {
                 .chatResponse();
 
         List<Document> retrievedDocs = response.getMetadata().getOrDefault(
-                QuestionAnswerAdvisor.RETRIEVED_DOCUMENTS, List.<Document>of());
+                QuestionAnswerAdvisor.RETRIEVED_DOCUMENTS, List.of());
         List<ContextItem> contextItems = retrievedDocs.stream().map(faqMapper::toContextItem).toList();
 
         Faq faq = new Faq(userQuestionStr, response.getResult().getOutput().getText(), contextItems);

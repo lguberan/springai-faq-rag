@@ -22,7 +22,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 class SpringAiFaqRagApplicationTest {
 
     @Container
-    static PostgreSQLContainer postgres = new PostgreSQLContainer("pgvector/pgvector:pg18")
+    static PostgreSQLContainer postgres = new PostgreSQLContainer("pgvector/pgvector:0.8.7-pg19")
             .withDatabaseName("postgres");
 
     @Autowired

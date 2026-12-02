@@ -8,21 +8,21 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
 
     <groupId>com.guberan</groupId>
     <artifactId>springai-faq-rag-backend</artifactId>
-    <version>0.1.3</version>
+    <version>0.1.5</version>
     <packaging>jar</packaging>
     <name>springai-faq-rag-backend</name>
     <description>FAQ system using Spring AI and RAG</description>
 
     <properties>
         <java.version>25</java.version>
-        <openapi.version>3.1.0</openapi.version>
-        <spring-ai.version>2.0.1</spring-ai.version>
+        <openapi.version>3.2.1</openapi.version>
+        <spring-ai.version>2.1.0</spring-ai.version>
     </properties>
 
     <dependencyManagement>

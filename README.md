@@ -19,15 +19,20 @@ Python backend with a Java-native implementation based on Spring AI.
 
 | Area              | Technology                                                  |
 |-------------------|-------------------------------------------------------------|
-| Backend           | Java 25, Spring Boot 4.1.1, Spring AI 2.0.1                 |
-| API documentation | springdoc-openapi 3.1.0 / Swagger UI                        |
+| Backend           | Java 25, Spring Boot 4.2.0, Spring AI 2.1.0                 |
+| API documentation | springdoc-openapi 3.2.1 / Swagger UI                        |
 | AI models         | `gpt-4o-mini`, `text-embedding-3-small` (1,536 dimensions)  |
-| Database          | PostgreSQL 18 with pgvector, HNSW index and cosine distance |
-| Frontend          | React 19, TypeScript 7, Vite 8, Chakra UI 3                 |
-| Build toolchain   | Maven 3.9.16, Node.js 26.7.0, npm                           |
-| Runtime           | Docker Compose, Nginx, pgweb                                |
+| Database          | PostgreSQL 19 with pgvector 0.8.7, HNSW and cosine distance |
+| Frontend          | React 19.3, TypeScript 7, Vite 8.4, Chakra UI 3.38          |
+| Build toolchain   | Maven 3.10.2, Node.js 26.14.0, npm                          |
+| Runtime           | Docker Compose, Nginx 1.31.10, pgweb 0.17.0                 |
 
-The Maven frontend module and the frontend Docker image both intentionally pin Node.js `26.7.0`.
+The Maven frontend module and the frontend Docker image both pin Node.js `26.14.0` (LTS) and install
+from the committed npm lockfile with `npm ci`. ESLint uses version 10. The native TypeScript 7 compiler
+is installed as `@typescript/native`; the `typescript` alias supplies TypeScript 6.0.2 for
+`typescript-eslint`, whose supported range does not yet include TypeScript 7.
+
+Both Compose files and the Testcontainers tests use PostgreSQL 19 with pgvector 0.8.7.
 
 ## Architecture
 
@@ -77,7 +82,7 @@ database.
 
 ## Local development
 
-Local backend development requires JDK 25, Maven 3.9.16, Docker, and an OpenAI API key. Start PostgreSQL, then run the
+Local backend development requires JDK 25, Maven 3.10.2, Docker, and an OpenAI API key. Start PostgreSQL, then run the
 backend from the repository root:
 
 ```bash
@@ -86,7 +91,7 @@ export OPENAI_API_KEY="your-api-key"
 mvn -pl backend spring-boot:run
 ```
 
-For frontend development, use Node.js 26.7.0 in another terminal. Vite proxies `/api` to the backend on port 8080:
+For frontend development, use Node.js 26.14.0 in another terminal. Vite proxies `/api` to the backend on port 8080:
 
 ```bash
 cd frontend
