@@ -12,7 +12,8 @@ spring:
     openai:
       api-key: ${OPENAI_API_KEY}
       chat:
-        model: gpt-4o-mini
+        model: gpt-6-luna
+        reasoning-effort: low
       embedding:
         model: text-embedding-3-small
     vectorstore:

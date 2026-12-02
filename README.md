@@ -21,11 +21,15 @@ Python backend with a Java-native implementation based on Spring AI.
 |-------------------|-------------------------------------------------------------|
 | Backend           | Java 25, Spring Boot 4.2.0, Spring AI 2.1.0                 |
 | API documentation | springdoc-openapi 3.2.1 / Swagger UI                        |
-| AI models         | `gpt-4o-mini`, `text-embedding-3-small` (1,536 dimensions)  |
+| AI models         | `gpt-6-luna`, `text-embedding-3-small` (1,536 dimensions)  |
 | Database          | PostgreSQL 19 with pgvector 0.8.7, HNSW and cosine distance |
 | Frontend          | React 19.3, TypeScript 7, Vite 8.4, Chakra UI 3.38          |
 | Build toolchain   | Maven 3.10.2, Node.js 26.14.0, npm                          |
 | Runtime           | Docker Compose, Nginx 1.31.10, pgweb 0.17.0                 |
+
+Chat generation uses `gpt-6-luna` through Chat Completions with `reasoning-effort: none`
+for short, context-grounded FAQ answers. Embeddings remain on `text-embedding-3-small`,
+so changing the chat model does not require rebuilding the vector index.
 
 The Maven frontend module and the frontend Docker image both pin Node.js `26.14.0` (LTS) and install
 from the committed npm lockfile with `npm ci`. ESLint uses version 10. The native TypeScript 7 compiler
